@@ -14,7 +14,28 @@ The online app runs completely in your browser. Your file is not sent anywhere. 
 | [api/](api) | FastAPI around the core |
 | [web/](web) | React app: check a file, see the result, the warnings and a report to print |
 
-## Run it on your computer
+## Run it with Docker
+
+You only need [Docker](https://docs.docker.com/get-started/get-docker/). Python and Node are inside the image.
+
+```
+git clone https://github.com/ubaidur404786/downtime-inspector
+cd downtime-inspector
+docker compose up
+```
+
+Open http://localhost:8000. The first start builds the image and takes some minutes. After that it works without internet.
+
+| What | Command |
+|---|---|
+| Start in the background | `docker compose up -d` |
+| Stop | `docker compose down` |
+| Use changed code | `docker compose up --build` |
+| Run all tests | `docker compose run --rm --build test` |
+
+Files are only kept in memory. Only your own computer can open the app: there is no login yet, so do not open it to a network. For another port, write `DOWNTIME_PORT=9000` into a file called `.env`.
+
+## Run it without Docker
 
 You need Python 3.12 and Node 22 or newer.
 

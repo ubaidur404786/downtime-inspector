@@ -1,0 +1,9 @@
+# The versions we tested. The image uses exactly these.
+fastapi==0.168.5
+numpy==2.5.5
+pandas==3.1.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+PyYAML==6.0.5
+starlette==1.11.2
+uvicorn==0.58.0

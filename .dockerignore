@@ -1,0 +1,11 @@
+# Only what the image needs. Everything else stays outside, also private folders.
+*
+!core
+!api
+!web
+!pytest.ini
+**/node_modules
+**/dist
+**/__pycache__
+**/*.egg-info
+**/.pytest_cache

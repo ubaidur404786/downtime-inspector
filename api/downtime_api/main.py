@@ -2,6 +2,7 @@
 
 It only passes questions to downtime-core, so the online app gives the same answers.
 """
+import os
 from datetime import datetime
 from typing import Literal
 
@@ -12,6 +13,7 @@ from downtime.money import Prices
 from downtime.opened import OpenFile, pack_list
 from downtime.read import Unreadable
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .files import Files
@@ -134,3 +136,8 @@ def backtest_open(name: str, past: Past):
     """The Downtime Check: what would we have found in your past?"""
     file = opened(name)
     return answer(past.pack, lambda: file.backtest(**past.settings()))
+
+
+# In the Docker image the API also hands out the web app. It comes last, so it never hides an /api address.
+if os.environ.get("DOWNTIME_WEB"):
+    app.mount("/", StaticFiles(directory=os.environ["DOWNTIME_WEB"], html=True))

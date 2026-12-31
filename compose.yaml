@@ -1,0 +1,21 @@
+# Start: docker compose up        Then open http://localhost:8000
+# Other port: DOWNTIME_PORT=9000 docker compose up
+services:
+  downtime-inspector:
+    build: { context: ., target: app }
+    image: ghcr.io/ubaidur404786/downtime-inspector:latest
+    # Only this computer can open it. There is no login yet, so do not open it to a network.
+    ports: ["127.0.0.1:${DOWNTIME_PORT:-8000}:8000"]
+    restart: unless-stopped
+    # It writes nothing: files are only kept in memory and are gone after a stop.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+
+  # Only on request: docker compose run --rm --build test
+  test:
+    build: { context: ., target: test }
+    image: downtime-inspector-test
+    profiles: [test]
