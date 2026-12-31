@@ -66,3 +66,9 @@ def test_every_pack_is_complete(name):
     make(pack["detector"], **{name: "x" for name in pack.get("needs", {})})
     for direction in ("high", "low"):
         assert advice(pack, "any sensor", direction)["steps"]
+
+
+def test_a_file_with_many_columns_is_cut_with_a_note():
+    text = "time," + ",".join("abcdefghij") + "\n" + "\n".join(f"2026-01-01 00:{i:02}," + ",".join("1" * 10) for i in range(60))
+    readings, _, notes = read_csv(text)
+    assert len(readings.columns) == 8 and "first 8 of 10" in " ".join(notes)

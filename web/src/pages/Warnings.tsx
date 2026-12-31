@@ -3,6 +3,7 @@ import type { Work } from "../App";
 import type { Warning } from "../lib/source";
 import { DAY, moment, parse, write } from "../lib/time";
 import { hours, offerFor, rowFor, type Choices } from "../lib/words";
+import { Advice } from "../parts/Advice";
 import { Strip } from "../parts/Strip";
 import { useSeries } from "../parts/use";
 import { Compare } from "./Compare";
@@ -39,14 +40,7 @@ function One({ work, warning: w }: { work: Work; warning: Warning }) {
       <Strip series={readings} view={view} usual={a.facts.usual} marks={[{ key: "0", from, to, false: w.false }]} label={`${a.sensors[0]} around the warning`} stops={work.result.rows[0].stops.map((s) => ({ from: parse(s.start), to: parse(s.end) })).filter((s) => s.to > view.from && s.from < view.to)} height={270} />
       <p><strong>What you would have read then:</strong> {a.why}</p>
       <p className="hint">The yellow or striped area is the time the warning stayed open, until {moment(to)}.{w.stretches > 1 && ` ${w.stretches} unusual stretches with less than a day between them count as one warning.`}</p>
-      <div className="columns">
-        <section><h2>Check this first</h2>
-          <ol className="steps">{a.steps.map((s) => <li key={s.do}>{s.do} {s.source ? <a href={s.source.url} target="_blank" rel="noreferrer">{s.source.title}</a> : <small>General advice</small>}</li>)}</ol>
-          <p><strong>Who can help:</strong> {a.call}</p>
-          {!!a.possible_causes.length && <p><strong>Possible cause, a guess:</strong> {a.possible_causes.join(", ")}</p>}</section>
-        <section><h2>Why we warned</h2>
-          <ul className="evidence">{a.evidence.map((e) => <li key={e.sensor} className={e.agrees ? "yes" : undefined}><strong>{e.sensor}</strong> {e.text}</li>)}</ul></section>
-      </div>
+      <Advice answer={a} />
       <p className="hint">Not sure if the machine should decide? <a href="#/warnings/compare">See how three models answer the same signal</a>.</p>
     </article>
   );

@@ -75,7 +75,7 @@ def read_csv(text):
     """CSV text -> (readings with a time index, dated or not, notes for the user)."""
     table, mark = split_table(text)
     if len(table) > MOST_ROWS:
-        raise Unreadable(f"The file has {len(table):,} lines. This version reads at most {settings['most_rows']:,}.")
+        raise Unreadable(f"The file has {len(table):,} lines. This version reads at most {MOST_ROWS:,}.")
     notes, times, time_name = [], None, None
     likely = sorted(table.columns, key=lambda c: not re.search(r"time|date|datum|zeit|stamp", c, re.I))
     for name in likely:
@@ -96,7 +96,7 @@ def read_csv(text):
         raise Unreadable("No column with numbers was found. The first line must hold the names, the next lines the numbers.")
     readings = pd.DataFrame(columns)
     if len(readings.columns) > MOST_COLUMNS:
-        notes.append(f"Only the first {settings['most_columns']} of {len(readings.columns)} columns with numbers are used.")
+        notes.append(f"Only the first {MOST_COLUMNS} of {len(readings.columns)} columns with numbers are used.")
         readings = readings.iloc[:, :MOST_COLUMNS]
     if times is None:
         readings.index = pd.to_datetime(np.arange(len(readings)), unit="s")

@@ -33,7 +33,7 @@ export function Check({ packs, file, form, setFile, setForm, onResult }: Props) 
     <div className="page">
       <section className="intro">
         <h1>What would we have noticed in your machine's past?</h1>
-        <p className="lead">Give us old readings and the dates of past stops. You see which stops we would have noticed, how early, and with how many false alarms.</p>
+        <p className="lead">Give us old readings and the dates of past stops. You see which stops we would have noticed, how early, and with how many false alarms. <a href="#/guide">See how it works, step by step</a></p>
       </section>
       <section className={`drop${over ? " over" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} aria-label="Choose a file">
         <div>
@@ -43,6 +43,7 @@ export function Check({ packs, file, form, setFile, setForm, onResult }: Props) 
         </div>
         <div className="samples"><p>No file at hand? Try an example:</p>
           {SAMPLES.map((s) => <button key={s.file} className="sample" disabled={!!busy} onClick={() => take(s.title, async () => (await fetch(`./samples/${s.file}.csv`)).text(), s)}><strong>{s.title}</strong><span>{s.about}</span></button>)}
+          <p>Or download example files to try it yourself: <a href="./samples/pump.csv" download>pump.csv</a>, <a href="./samples/compressor.csv" download>compressor.csv</a>. <a href="#/guide/files">What to enter</a></p>
         </div>
       </section>
       <div role="status" className="status">{busy && <p className="busy">{busy}…</p>}</div>

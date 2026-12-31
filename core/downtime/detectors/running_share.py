@@ -21,6 +21,7 @@ class RunningShare:
     name = "Working time of the compressor"
     how = ("We learn how much of an hour the compressor usually works. "
            "A warning comes when it works much more, and this stays so for one hour.")
+    whole = STEP  # a live check waits until a step is over, or it would judge half a step
 
     def __init__(self, column, runs_when="high"):
         self.column, self.runs_when = column, runs_when

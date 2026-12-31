@@ -1,21 +1,61 @@
 # Start: docker compose up        Then open http://localhost:8000
-# Other port: DOWNTIME_PORT=9000 docker compose up
+# Your settings go into a file called .env, see .env.example
 services:
   downtime-inspector:
     build: { context: ., target: app }
     image: ghcr.io/ubaidur404786/downtime-inspector:latest
-    # Only this computer can open it. There is no login yet, so do not open it to a network.
-    ports: ["127.0.0.1:${DOWNTIME_PORT:-8000}:8000"]
+    # Only this computer can open it, until you write DOWNTIME_BIND=0.0.0.0. Make your login first.
+    ports: ["${DOWNTIME_BIND:-127.0.0.1}:${DOWNTIME_PORT:-8000}:8000"]
+    environment:
+      DOWNTIME_URL: ${DOWNTIME_URL:-http://localhost:8000}
+      DOWNTIME_SMTP_HOST: ${DOWNTIME_SMTP_HOST:-}
+      DOWNTIME_SMTP_PORT: ${DOWNTIME_SMTP_PORT:-}
+      DOWNTIME_SMTP_USER: ${DOWNTIME_SMTP_USER:-}
+      DOWNTIME_SMTP_PASSWORD: ${DOWNTIME_SMTP_PASSWORD:-}
+      DOWNTIME_SMTP_FROM: ${DOWNTIME_SMTP_FROM:-}
+      DOWNTIME_SMTP_SECURITY: ${DOWNTIME_SMTP_SECURITY:-}
+      DOWNTIME_MQTT_HOST: ${DOWNTIME_MQTT_HOST:-}
+      DOWNTIME_MQTT_PORT: ${DOWNTIME_MQTT_PORT:-}
+      DOWNTIME_MQTT_TLS: ${DOWNTIME_MQTT_TLS:-}
+      DOWNTIME_MQTT_USER: ${DOWNTIME_MQTT_USER:-}
+      DOWNTIME_MQTT_PASSWORD: ${DOWNTIME_MQTT_PASSWORD:-}
+    # Machines, readings and warnings. They stay after "docker compose down", but not after "down -v".
+    volumes: ["monitor:/data"]
     restart: unless-stopped
-    # It writes nothing: files are only kept in memory and are gone after a stop.
+    stop_grace_period: 40s
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 2g
 
+  # Only if you have no MQTT broker yet: COMPOSE_PROFILES=mqtt in .env
+  mqtt:
+    image: eclipse-mosquitto:2
+    profiles: [mqtt]
+    ports: ["${DOWNTIME_BIND:-127.0.0.1}:1883:1883"]
+    environment: { USER_NAME: "${DOWNTIME_MQTT_USER:-}", PASSWORD: "${DOWNTIME_MQTT_PASSWORD:-}" }
+    # Devices may only write. Only our program may read, because the messages hold the device keys.
+    command:
+      - sh
+      - -c
+      - |
+        [ -n "$$USER_NAME" ] && [ -n "$$PASSWORD" ] || { echo "Set DOWNTIME_MQTT_USER and DOWNTIME_MQTT_PASSWORD in .env"; exit 1; }
+        cd /mosquitto/data && rm -f people && mosquitto_passwd -c -b people "$$USER_NAME" "$$PASSWORD"
+        printf 'topic write downtime/#\nuser %s\ntopic read downtime/#\n' "$$USER_NAME" > rights
+        printf 'listener 1883\nallow_anonymous true\npassword_file /mosquitto/data/people\nacl_file /mosquitto/data/rights\npersistence true\npersistence_location /mosquitto/data/\nautosave_interval 30\nmax_queued_messages 100000\nmessage_size_limit 1000000\n' > settings.conf
+        chown mosquitto people rights settings.conf && chmod 600 people rights
+        exec mosquitto -c settings.conf
+    volumes: ["broker:/mosquitto/data"]
+    restart: unless-stopped
+    mem_limit: 128m
+
   # Only on request: docker compose run --rm --build test
   test:
     build: { context: ., target: test }
     image: downtime-inspector-test
     profiles: [test]
+
+volumes:
+  monitor:
+  broker:

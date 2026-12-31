@@ -139,6 +139,24 @@ tr.used td { background: #fff6c2; font-weight: 650; }
 .steps { padding-left: 1.3rem; display: grid; gap: 0.6rem; }
 .evidence { list-style: none; padding: 0; display: grid; gap: 0.6rem; } .evidence li { padding-left: 0.8rem; border-left: 5px solid var(--rule); } .evidence .yes { border-color: var(--marker); } .evidence strong { display: block; }
 
+/* monitor */
+.form { display: grid; gap: 1rem; width: 100%; max-width: 30rem; justify-items: stretch; margin-top: 0.6rem; }
+.form.wide { max-width: 44rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.1rem 1.6rem; } .form.wide .field { align-content: start; } .form.wide > p { grid-column: 1 / -1; }
+.form .field .run { flex-wrap: nowrap; gap: 0.5rem; } .form .field .run input:first-child { flex: 1; }
+.form .run .button { font-size: 1rem; padding: 0.5rem 1.05rem; } .judge .run .button, .connect .run .button, .intro > .run .button { font-size: 1rem; padding: 0.4rem 0.9rem; }
+.judge, .connect { display: grid; gap: 0.7rem; justify-items: start; width: 100%; } .judge .field { width: min(100%, 30rem); }
+.connect { background: var(--white); border-left: 6px solid var(--marker); padding: 1rem 1.2rem; } .connect > * { min-width: 0; max-width: 100%; }
+pre { background: var(--paper); padding: 0.8rem; overflow-x: auto; margin: 0; font-size: 0.85rem; } code { overflow-wrap: anywhere; background: var(--paper); padding: 0.2rem 0.5rem; }
+.machines { list-style: none; padding: 0; } .machines li { display: grid; grid-template-columns: 1.4fr auto 1.2fr 1fr 1.8fr; gap: 0.3rem 1.4rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--rule); max-width: none; font-size: 0.96rem; }
+.machines a { font-weight: 680; font-size: 1.1rem; overflow-wrap: anywhere; } .machines .badge { justify-self: start; }
+.list .closed strong { font-weight: 400; } .one > a { justify-self: start; } .one > details { width: 100%; } .one > * { min-width: 0; max-width: 100%; }
+
+/* guide */
+.guide-files { display: grid; gap: 0.7rem; min-width: 0; } .guide-files > * { min-width: 0; } .guide-files td { vertical-align: top; }
+.guide { gap: 3.2rem; } .guide-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.2rem 2.4rem; align-items: start; }
+.guide-step > div { display: grid; gap: 0.7rem; min-width: 0; } .guide-step ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.guide-step img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); } .guide-step pre { background: var(--white); }
+
 /* three answers */
 .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .chips button { background: transparent; border: 1.5px solid #7f9295; border-radius: 99px; padding: 0.25rem 0.9rem; }
@@ -160,6 +178,8 @@ tr.used td { background: #fff6c2; font-weight: 650; }
 .verdict-line { font-size: 1.15rem; border-left: 6px solid var(--marker); padding-left: 1rem; }
 
 @media (max-width: 820px) {
+  .guide-step { grid-template-columns: minmax(0, 1fr); }
+  .machines li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .drop, .split, .three { grid-template-columns: minmax(0, 1fr); }
   .list { display: flex; overflow-x: auto; max-height: none; } .list a { white-space: nowrap; }
   .three section { grid-template-rows: none; grid-row: auto; } .three section > *, .three .says, .three .says + p, .three .score, .three .button { grid-row: auto; }

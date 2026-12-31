@@ -3,7 +3,7 @@ name: Docker image
 on:
   workflow_dispatch:
     inputs:
-      version: { description: "Version, for example 2.0.0", required: true }
+      version: { description: "Version, for example 2.1.0", required: true }
 permissions: { contents: read, packages: write }
 jobs:
   image:

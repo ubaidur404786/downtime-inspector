@@ -3,6 +3,7 @@
 It only passes questions to downtime-core, so the online app gives the same answers.
 """
 import os
+from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Literal
 
@@ -12,13 +13,33 @@ from downtime.equipment import load_packs
 from downtime.money import Prices
 from downtime.opened import OpenFile, pack_list
 from downtime.read import Unreadable
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import live, mqtt
 from .files import Files
+from .monitor import Monitor
+from .store import Store, data_folder
 
-app = FastAPI(title="Downtime Inspector", version="2.0.0.dev0")
+
+@asynccontextmanager
+async def running(app):
+    """The monitor works in the background as long as the server runs."""
+    store = Store(data_folder())
+    app.state.monitor = monitor = Monitor(store)
+    monitor.start()
+    broker = mqtt.connect(monitor, live.Delivery.model_validate)
+    yield
+    if broker:
+        broker.disconnect()
+        broker.loop_stop()
+    monitor.end()
+    store.close()
+
+
+app = FastAPI(title="Downtime Inspector", version="2.1.0", lifespan=running)
+app.include_router(live.router)
 files = Files()
 
 
@@ -69,7 +90,10 @@ class History(Text, Past):
 
 
 @app.get("/api/health")
-def health():
+def health(request: Request):
+    monitor = getattr(request.app.state, "monitor", None)
+    if monitor and not monitor.alive():
+        raise HTTPException(503, "The monitor does not work any more. Restart the program.")
     return {"status": "ok"}
 
 

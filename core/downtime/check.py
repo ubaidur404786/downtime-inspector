@@ -22,14 +22,20 @@ def prepare(readings, pack, calm_share, options=None, calm_until=None):
     `options`: what the detector needs to know from the user, for example the column that
     shows when the compressor works. `calm_until`: a date, used instead of `calm_share`.
     """
-    equipment, notes = load_packs()[pack], []
     if len(readings) < LEAST_ROWS:
         raise Unreadable(f"Only {len(readings)} usable lines were found. At least {LEAST_ROWS} are needed.")
     calm_end = pd.Timestamp(calm_until) if calm_until else readings.index[int(len(readings) * calm_share)]
     calm, later = readings[readings.index < calm_end], readings[readings.index >= calm_end]
     if calm.empty or later.empty:
         raise Unreadable("The calm time must end inside the file, with readings before and after it.")
-    needs, options = equipment.get("needs", {}), options or {}
+    detector, watched, notes = learn(calm, pack, options)
+    return detector, calm, later, watched, notes
+
+
+def learn(calm, pack, options=None):
+    """The detector of this pack, after it learned the calm time."""
+    equipment, notes, options = load_packs()[pack], [], options or {}
+    needs = equipment.get("needs", {})
     if all(options.get(name) for name in needs):
         detector = make(equipment["detector"], **(options if needs else {}))
     else:
@@ -38,7 +44,7 @@ def prepare(readings, pack, calm_share, options=None, calm_until=None):
     watched = detector.learn(calm)
     if not watched:
         raise Unreadable("The calm beginning is too short to learn from. Choose a longer calm time or a longer file.")
-    return detector, calm, later, watched, notes
+    return detector, watched, notes
 
 
 def check(readings, pack="general", calm_share=0.3, options=None):

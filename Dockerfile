@@ -10,13 +10,15 @@ FROM python:3.12-slim AS app
 WORKDIR /app
 COPY api/constraints.txt ./
 # The large packages first: they change rarely, so a new build is fast.
-RUN pip install --no-cache-dir -c constraints.txt numpy pandas pyyaml fastapi uvicorn
+RUN pip install --no-cache-dir -c constraints.txt numpy pandas pyyaml fastapi uvicorn paho-mqtt
 COPY core/ core/
 COPY api/ api/
-RUN pip install --no-cache-dir -c constraints.txt ./core ./api && useradd --no-create-home downtime
+RUN pip install --no-cache-dir -c constraints.txt ./core ./api && useradd --no-create-home --uid 1000 downtime && mkdir /data && chown downtime /data
 COPY --from=web /web/dist web/
 LABEL org.opencontainers.image.source=https://github.com/ubaidur404786/downtime-inspector
-ENV DOWNTIME_WEB=/app/web PYTHONUNBUFFERED=1
+ENV DOWNTIME_WEB=/app/web DOWNTIME_DATA=/data PYTHONUNBUFFERED=1
+# The database of the monitor. Without a volume it is gone when the container is removed.
+VOLUME /data
 USER downtime
 EXPOSE 8000
 HEALTHCHECK --interval=30s --start-period=15s --timeout=5s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
@@ -28,5 +30,6 @@ USER root
 RUN pip install --no-cache-dir pytest httpx2
 COPY pytest.ini ./
 COPY web/public web/public
+ENV DOWNTIME_WEB=
 USER downtime
 CMD ["pytest", "-q", "-p", "no:cacheprovider"]
