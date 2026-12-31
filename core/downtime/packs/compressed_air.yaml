@@ -1,0 +1,17 @@
+# Steps and sources come from version 1 (archive/v1/guidance.yaml), where each source is described.
+title: Compressed air
+about: Air compressors. Advice is about leaks, the only failure we have measured.
+# This rule needs to know which column shows that the compressor works. Without it the general one is used.
+detector: running_share
+needs: {column: The column that shows when the compressor works}
+sources:
+  air: {title: "Compressed Air Challenge, fact sheet 7: leaks", url: "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"}
+  osha: {title: "OSHA, control of hazardous energy", url: "https://www.osha.gov/control-hazardous-energy"}
+rows:
+  - causes: [Air leak]
+    call: The maintenance team for compressed air
+    steps:
+      - {do: "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.", source: air}
+      - {do: "No detector? Brush soapy water on the suspect places.", source: air}
+      - {do: "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.", source: osha}
+      - {do: "Tighten the connection, or replace the faulty part.", source: air}

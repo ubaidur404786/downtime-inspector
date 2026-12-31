@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "downtime-api"
+version = "2.0.0.dev0"
+description = "HTTP interface around downtime-core"
+requires-python = ">=3.12"
+dependencies = ["downtime-core", "fastapi", "uvicorn"]
+
+[tool.setuptools]
+packages = ["downtime_api"]

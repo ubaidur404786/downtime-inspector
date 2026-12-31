@@ -1,0 +1,3274 @@
+{
+ "watched_days": 47.7,
+ "checked_from": "2020-03-01T04:00:09",
+ "stops": 1,
+ "stops_given": 1,
+ "accept_per_month": 3,
+ "hours_needed": 4.0,
+ "method": {
+  "name": "Working time of the compressor",
+  "how": "We learn how much of an hour the compressor usually works. A warning comes when it works much more, and this stays so for one hour."
+ },
+ "sensors": [
+  "working time (% of the last hour)"
+ ],
+ "rows": [
+  {
+   "strictness": 0.5,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 6,
+   "false_per_month": 3.8,
+   "time_under_false_warning": 0.086,
+   "luck": 0.273,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-06T22:49:59",
+     "since": "2020-03-06T21:49:51",
+     "until": "2020-03-06T23:49:58",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-06T21:49:51",
+      "until": "2020-03-06T22:49:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 3.99,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-10T08:59:59",
+     "since": "2020-03-10T07:59:52",
+     "until": "2020-03-12T12:39:53",
+     "stretches": 4,
+     "answer": {
+      "since": "2020-03-10T07:59:52",
+      "until": "2020-03-10T08:59:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.6,
+      "facts": {
+       "usual": 6.0,
+       "peak": 40.1,
+       "now": 34.6,
+       "change_percent": 568.3,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 40.1 and was unusual for 1 h. The last reading is 34.6.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 40.1% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-26T05:29:52",
+     "since": "2020-03-26T04:19:59",
+     "until": "2020-03-26T05:39:57",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-26T04:19:59",
+      "until": "2020-03-26T05:29:52",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 3.49,
+      "facts": {
+       "usual": 6.0,
+       "peak": 87.4,
+       "now": 42.0,
+       "change_percent": 1356.7,
+       "hours_lasting": 1.16
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 87.4 and was unusual for 1.16 h. The last reading is 42.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 87.4% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T08:39:55",
+     "since": "2020-03-27T07:29:51",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 3,
+     "answer": {
+      "since": "2020-03-27T07:29:51",
+      "until": "2020-03-27T08:39:55",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 3.99,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:19:55",
+     "since": "2020-04-12T12:09:51",
+     "until": "2020-04-13T00:19:57",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:09:51",
+      "until": "2020-04-12T13:19:55",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 3.99,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T03:29:52",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 3.99,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    },
+    {
+     "raised": "2020-04-29T04:39:59",
+     "since": "2020-04-29T03:39:51",
+     "until": "2020-04-29T04:49:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-29T03:39:51",
+      "until": "2020-04-29T04:39:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.48,
+      "facts": {
+       "usual": 6.0,
+       "peak": 62.1,
+       "now": 43.7,
+       "change_percent": 935.0,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 62.1 and was unusual for 1 h. The last reading is 43.7.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 62.1% of an hour. In the calm time 6% is usual. The limit is 25.06%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 0.75,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 5,
+   "false_per_month": 3.1,
+   "time_under_false_warning": 0.066,
+   "luck": 0.239,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-06T23:09:58",
+     "since": "2020-03-06T21:59:56",
+     "until": "2020-03-06T23:49:58",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-06T21:59:56",
+      "until": "2020-03-06T23:09:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.89,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 83.2,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h. The last reading is 83.2.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-11T06:49:59",
+     "since": "2020-03-11T05:39:57",
+     "until": "2020-03-12T12:39:53",
+     "stretches": 3,
+     "answer": {
+      "since": "2020-03-11T05:39:57",
+      "until": "2020-03-11T06:49:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.63,
+      "facts": {
+       "usual": 6.0,
+       "peak": 90.9,
+       "now": 46.4,
+       "change_percent": 1415.0,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 90.9 and was unusual for 1.17 h. The last reading is 46.4.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 90.9% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-26T05:29:52",
+     "since": "2020-03-26T04:19:59",
+     "until": "2020-03-26T05:29:52",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-26T04:19:59",
+      "until": "2020-03-26T05:29:52",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.53,
+      "facts": {
+       "usual": 6.0,
+       "peak": 87.4,
+       "now": 42.0,
+       "change_percent": 1356.7,
+       "hours_lasting": 1.16
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 87.4 and was unusual for 1.16 h. The last reading is 42.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 87.4% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T08:49:50",
+     "since": "2020-03-27T07:39:56",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 3,
+     "answer": {
+      "since": "2020-03-27T07:39:56",
+      "until": "2020-03-27T08:49:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.89,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:19:55",
+     "since": "2020-04-12T12:09:51",
+     "until": "2020-04-13T00:19:57",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:09:51",
+      "until": "2020-04-12T13:19:55",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.89,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T03:19:58",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.89,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 34.57%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 1,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 4,
+   "false_per_month": 2.5,
+   "time_under_false_warning": 0.066,
+   "luck": 0.206,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-06T23:09:58",
+     "since": "2020-03-06T22:09:50",
+     "until": "2020-03-06T23:39:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-06T22:09:50",
+      "until": "2020-03-06T23:09:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.27,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 83.2,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h. The last reading is 83.2.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-11T06:49:59",
+     "since": "2020-03-11T05:39:57",
+     "until": "2020-03-12T12:29:58",
+     "stretches": 2,
+     "answer": {
+      "since": "2020-03-11T05:39:57",
+      "until": "2020-03-11T06:49:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.06,
+      "facts": {
+       "usual": 6.0,
+       "peak": 90.9,
+       "now": 46.4,
+       "change_percent": 1415.0,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 90.9 and was unusual for 1.17 h. The last reading is 46.4.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 90.9% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T08:49:50",
+     "since": "2020-03-27T07:39:56",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 3,
+     "answer": {
+      "since": "2020-03-27T07:39:56",
+      "until": "2020-03-27T08:49:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.27,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:29:50",
+     "since": "2020-04-12T12:19:56",
+     "until": "2020-04-13T00:09:52",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:19:56",
+      "until": "2020-04-12T13:29:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.27,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T02:49:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 2.27,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 1.25,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 5,
+   "false_per_month": 3.1,
+   "time_under_false_warning": 0.038,
+   "luck": 0.239,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-06T23:09:58",
+     "since": "2020-03-06T22:09:50",
+     "until": "2020-03-06T23:29:58",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-06T22:09:50",
+      "until": "2020-03-06T23:09:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 83.2,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h. The last reading is 83.2.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-12T01:59:51",
+     "since": "2020-03-12T00:49:58",
+     "until": "2020-03-12T12:19:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-12T00:49:58",
+      "until": "2020-03-12T01:59:51",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.16
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.16 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T08:49:50",
+     "since": "2020-03-27T07:49:50",
+     "until": "2020-03-27T11:59:59",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-27T07:49:50",
+      "until": "2020-03-27T08:49:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-29T00:29:58",
+     "since": "2020-03-28T23:29:50",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-28T23:29:50",
+      "until": "2020-03-29T00:29:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:29:50",
+     "since": "2020-04-12T12:19:56",
+     "until": "2020-04-12T23:59:57",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:19:56",
+      "until": "2020-04-12T13:29:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T02:49:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.87,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 53.59%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 1.5,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 4,
+   "false_per_month": 2.5,
+   "time_under_false_warning": 0.038,
+   "luck": 0.206,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-12T02:09:56",
+     "since": "2020-03-12T00:59:53",
+     "until": "2020-03-12T12:19:53",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-12T00:59:53",
+      "until": "2020-03-12T02:09:56",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.58,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 63.1%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T08:59:55",
+     "since": "2020-03-27T07:59:55",
+     "until": "2020-03-27T11:59:59",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-27T07:59:55",
+      "until": "2020-03-27T08:59:55",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.58,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 63.1%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-29T00:29:58",
+     "since": "2020-03-28T23:29:50",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-28T23:29:50",
+      "until": "2020-03-29T00:29:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.58,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 63.1%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:29:50",
+     "since": "2020-04-12T12:29:50",
+     "until": "2020-04-12T23:59:57",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:29:50",
+      "until": "2020-04-12T13:29:50",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.58,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 63.1%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T02:14:28",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.58,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 63.1%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 2,
+   "noticed": 1,
+   "in_time": 0,
+   "false_alarms": 4,
+   "false_per_month": 2.5,
+   "time_under_false_warning": 0.036,
+   "luck": 0.206,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": "2020-04-18T01:59:58",
+     "hours_before": -2.0
+    }
+   ],
+   "warnings": [
+    {
+     "raised": "2020-03-12T02:19:51",
+     "since": "2020-03-12T01:09:58",
+     "until": "2020-03-12T11:59:54",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-12T01:09:58",
+      "until": "2020-03-12T02:19:51",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.22,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.16
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.16 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 82.12%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-27T09:09:59",
+     "since": "2020-03-27T08:09:50",
+     "until": "2020-03-27T11:39:50",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-27T08:09:50",
+      "until": "2020-03-27T09:09:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.22,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 82.12%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-03-29T00:29:58",
+     "since": "2020-03-28T23:29:50",
+     "until": "2020-03-29T19:49:14",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-03-28T23:29:50",
+      "until": "2020-03-29T00:29:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.22,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.0
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 82.12%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-12T13:49:59",
+     "since": "2020-04-12T12:39:55",
+     "until": "2020-04-12T23:39:58",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-12T12:39:55",
+      "until": "2020-04-12T13:49:59",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.22,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 82.12%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": true
+    },
+    {
+     "raised": "2020-04-18T01:59:58",
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-19T02:09:50",
+     "stretches": 1,
+     "answer": {
+      "since": "2020-04-18T00:49:55",
+      "until": "2020-04-18T01:59:58",
+      "sensors": [
+       "working time (% of the last hour)"
+      ],
+      "direction": "high",
+      "strength": 1.22,
+      "facts": {
+       "usual": 6.0,
+       "peak": 100.0,
+       "now": 100.0,
+       "change_percent": 1566.7,
+       "hours_lasting": 1.17
+      },
+      "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+      "evidence": [
+       {
+        "sensor": "working time (% of the last hour)",
+        "agrees": true,
+        "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 82.12%."
+       }
+      ],
+      "possible_causes": [
+       "Air leak"
+      ],
+      "call": "The maintenance team for compressed air",
+      "steps": [
+       {
+        "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "No detector? Brush soapy water on the suspect places.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       },
+       {
+        "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+        "source": {
+         "title": "OSHA, control of hazardous energy",
+         "url": "https://www.osha.gov/control-hazardous-energy"
+        }
+       },
+       {
+        "do": "Tighten the connection, or replace the faulty part.",
+        "source": {
+         "title": "Compressed Air Challenge, fact sheet 7: leaks",
+         "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+        }
+       }
+      ]
+     },
+     "false": false
+    }
+   ],
+   "value": null
+  },
+  {
+   "strictness": 3,
+   "noticed": 0,
+   "in_time": 0,
+   "false_alarms": 0,
+   "false_per_month": 0.0,
+   "time_under_false_warning": 0.0,
+   "luck": null,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": null,
+     "hours_before": null
+    }
+   ],
+   "warnings": [],
+   "value": null
+  },
+  {
+   "strictness": 4,
+   "noticed": 0,
+   "in_time": 0,
+   "false_alarms": 0,
+   "false_per_month": 0.0,
+   "time_under_false_warning": 0.0,
+   "luck": null,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": null,
+     "hours_before": null
+    }
+   ],
+   "warnings": [],
+   "value": null
+  },
+  {
+   "strictness": 6,
+   "noticed": 0,
+   "in_time": 0,
+   "false_alarms": 0,
+   "false_per_month": 0.0,
+   "time_under_false_warning": 0.0,
+   "luck": null,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": null,
+     "hours_before": null
+    }
+   ],
+   "warnings": [],
+   "value": null
+  },
+  {
+   "strictness": 10,
+   "noticed": 0,
+   "in_time": 0,
+   "false_alarms": 0,
+   "false_per_month": 0.0,
+   "time_under_false_warning": 0.0,
+   "luck": null,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": null,
+     "hours_before": null
+    }
+   ],
+   "warnings": [],
+   "value": null
+  }
+ ],
+ "offers": [
+  {
+   "accept": 0,
+   "strictness": 3,
+   "verdict": "With at most 0 false alarms per month we would have noticed none of your 1 stops. We do not recommend this for your machine.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 0.5,
+   "strictness": 3,
+   "verdict": "With at most 0.5 false alarms per month we would have noticed none of your 1 stops. We do not recommend this for your machine.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 1,
+   "strictness": 3,
+   "verdict": "With at most 1 false alarms per month we would have noticed none of your 1 stops. We do not recommend this for your machine.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 1.5,
+   "strictness": 3,
+   "verdict": "With at most 1.5 false alarms per month we would have noticed none of your 1 stops. We do not recommend this for your machine.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 2,
+   "strictness": 3,
+   "verdict": "With at most 2 false alarms per month we would have noticed none of your 1 stops. We do not recommend this for your machine.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 3,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 4,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 5,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 7,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 10,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 0,
+    "in_time": 0,
+    "false_alarms": 0,
+    "false_per_month": 0.0
+   }
+  },
+  {
+   "accept": 15,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. A simple limit does at least as well on this history, so you may not need us for this machine. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 1,
+    "in_time": 1,
+    "false_alarms": 17,
+    "false_per_month": 10.7
+   }
+  },
+  {
+   "accept": 30,
+   "strictness": 1,
+   "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. A simple limit does at least as well on this history, so you may not need us for this machine. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+   "simple": {
+    "noticed": 1,
+    "in_time": 1,
+    "false_alarms": 17,
+    "false_per_month": 10.7
+   }
+  }
+ ],
+ "standard": {
+  "strictness": 1,
+  "noticed": 1,
+  "in_time": 0,
+  "false_alarms": 4,
+  "false_per_month": 2.5,
+  "time_under_false_warning": 0.066,
+  "luck": 0.206,
+  "stops": [
+   {
+    "start": "2020-04-18T00:00:00",
+    "end": "2020-04-18T23:59:00",
+    "warned": "2020-04-18T01:59:58",
+    "hours_before": -2.0
+   }
+  ],
+  "warnings": [
+   {
+    "raised": "2020-03-06T23:09:58",
+    "since": "2020-03-06T22:09:50",
+    "until": "2020-03-06T23:39:53",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-03-06T22:09:50",
+     "until": "2020-03-06T23:09:58",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 83.2,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.0
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h. The last reading is 83.2.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-03-11T06:49:59",
+    "since": "2020-03-11T05:39:57",
+    "until": "2020-03-12T12:29:58",
+    "stretches": 2,
+    "answer": {
+     "since": "2020-03-11T05:39:57",
+     "until": "2020-03-11T06:49:59",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.06,
+     "facts": {
+      "usual": 6.0,
+      "peak": 90.9,
+      "now": 46.4,
+      "change_percent": 1415.0,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 90.9 and was unusual for 1.17 h. The last reading is 46.4.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 90.9% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-03-27T08:49:50",
+    "since": "2020-03-27T07:39:56",
+    "until": "2020-03-29T19:49:14",
+    "stretches": 3,
+    "answer": {
+     "since": "2020-03-27T07:39:56",
+     "until": "2020-03-27T08:49:50",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-04-12T13:29:50",
+    "since": "2020-04-12T12:19:56",
+    "until": "2020-04-13T00:09:52",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-04-12T12:19:56",
+     "until": "2020-04-12T13:29:50",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-04-18T01:59:58",
+    "since": "2020-04-18T00:49:55",
+    "until": "2020-04-19T02:49:53",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-18T01:59:58",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": false
+   }
+  ],
+  "value": null
+ },
+ "chosen": {
+  "strictness": 1,
+  "noticed": 1,
+  "in_time": 0,
+  "false_alarms": 4,
+  "false_per_month": 2.5,
+  "time_under_false_warning": 0.066,
+  "luck": 0.206,
+  "stops": [
+   {
+    "start": "2020-04-18T00:00:00",
+    "end": "2020-04-18T23:59:00",
+    "warned": "2020-04-18T01:59:58",
+    "hours_before": -2.0
+   }
+  ],
+  "warnings": [
+   {
+    "raised": "2020-03-06T23:09:58",
+    "since": "2020-03-06T22:09:50",
+    "until": "2020-03-06T23:39:53",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-03-06T22:09:50",
+     "until": "2020-03-06T23:09:58",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 83.2,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.0
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1 h. The last reading is 83.2.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-03-11T06:49:59",
+    "since": "2020-03-11T05:39:57",
+    "until": "2020-03-12T12:29:58",
+    "stretches": 2,
+    "answer": {
+     "since": "2020-03-11T05:39:57",
+     "until": "2020-03-11T06:49:59",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.06,
+     "facts": {
+      "usual": 6.0,
+      "peak": 90.9,
+      "now": 46.4,
+      "change_percent": 1415.0,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 90.9 and was unusual for 1.17 h. The last reading is 46.4.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 90.9% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-03-27T08:49:50",
+    "since": "2020-03-27T07:39:56",
+    "until": "2020-03-29T19:49:14",
+    "stretches": 3,
+    "answer": {
+     "since": "2020-03-27T07:39:56",
+     "until": "2020-03-27T08:49:50",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-04-12T13:29:50",
+    "since": "2020-04-12T12:19:56",
+    "until": "2020-04-13T00:09:52",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-04-12T12:19:56",
+     "until": "2020-04-12T13:29:50",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": true
+   },
+   {
+    "raised": "2020-04-18T01:59:58",
+    "since": "2020-04-18T00:49:55",
+    "until": "2020-04-19T02:49:53",
+    "stretches": 1,
+    "answer": {
+     "since": "2020-04-18T00:49:55",
+     "until": "2020-04-18T01:59:58",
+     "sensors": [
+      "working time (% of the last hour)"
+     ],
+     "direction": "high",
+     "strength": 2.27,
+     "facts": {
+      "usual": 6.0,
+      "peak": 100.0,
+      "now": 100.0,
+      "change_percent": 1566.7,
+      "hours_lasting": 1.17
+     },
+     "why": "The value of working time (% of the last hour) rose from its usual 6 to 100 and was unusual for 1.17 h.",
+     "evidence": [
+      {
+       "sensor": "working time (% of the last hour)",
+       "agrees": true,
+       "text": "It worked up to 100% of an hour. In the calm time 6% is usual. The limit is 44.08%."
+      }
+     ],
+     "possible_causes": [
+      "Air leak"
+     ],
+     "call": "The maintenance team for compressed air",
+     "steps": [
+      {
+       "do": "Search for the leak at couplings, hoses, valves and pipe joints. An ultrasonic detector hears it best.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "No detector? Brush soapy water on the suspect places.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      },
+      {
+       "do": "Before a repair, switch the machine off, let the pressure out, and lock it so that nobody can start it.",
+       "source": {
+        "title": "OSHA, control of hazardous energy",
+        "url": "https://www.osha.gov/control-hazardous-energy"
+       }
+      },
+      {
+       "do": "Tighten the connection, or replace the faulty part.",
+       "source": {
+        "title": "Compressed Air Challenge, fact sheet 7: leaks",
+        "url": "https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-7-compressed-air-system-leaks_updated2026.pdf"
+       }
+      }
+     ]
+    },
+    "false": false
+   }
+  ],
+  "value": null
+ },
+ "simple": {
+  "name": "Simple limit",
+  "how": "A warning comes when a reading leaves the range that it had in the calm time.",
+  "chosen": {
+   "strictness": 6,
+   "noticed": 0,
+   "in_time": 0,
+   "false_alarms": 0,
+   "false_per_month": 0.0,
+   "time_under_false_warning": 0.0,
+   "luck": null,
+   "stops": [
+    {
+     "start": "2020-04-18T00:00:00",
+     "end": "2020-04-18T23:59:00",
+     "warned": null,
+     "hours_before": null
+    }
+   ],
+   "warnings": [],
+   "value": null
+  }
+ },
+ "verdict": "We would have noticed 1 of 1 stops, 0 of them early enough to plan the repair, with 2.5 false alarms per month. Warnings at random moments would do as well in 21% of the cases, so this may be luck. The setting was chosen on the same history, so expect a somewhat worse result in the future.",
+ "notes": [
+  "Only 1 stop could be checked. That is an example, not a proof."
+ ]
+}

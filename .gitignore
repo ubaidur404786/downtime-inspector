@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+/archive/v1/data/
+/archive/v1/models/
+/data/
+*.duckdb
+*.duckdb.wal
+.env

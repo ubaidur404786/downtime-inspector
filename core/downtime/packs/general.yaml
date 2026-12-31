@@ -1,0 +1,9 @@
+# For every machine without its own pack.
+title: Any machine
+about: General advice only. We have not tested this on your kind of machine.
+detector: calm_start
+rows:
+  - call: The person who looks after this machine
+    steps:
+      - {do: "Compare with a second sensor. The sensor itself can be wrong."}
+      - {do: "Ask what changed at this time: load, settings, weather or repair work."}
