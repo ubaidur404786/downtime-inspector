@@ -3,6 +3,7 @@
 !core
 !api
 !web
+!samples
 !pytest.ini
 **/node_modules
 **/dist

@@ -18,7 +18,7 @@ from downtime_api.monitor import DAY, HOUR, MINUTE, Monitor
 from downtime_api.store import Store, now_ms
 from fastapi.testclient import TestClient
 
-SAMPLES = Path(__file__).parents[2] / "web/public/samples"
+SAMPLES = {"compressor": Path(__file__).parents[2] / "samples/compressor.csv", "pump": Path(__file__).parent / "pump.csv"}
 PASSWORD = "a long test password"
 
 
@@ -56,7 +56,7 @@ def restart(client):
 
 def moved_to_now(name):
     """The example, moved so that it ends now. Whole days, so that the hours of the day stay."""
-    readings = read_csv((SAMPLES / f"{name}.csv").read_text())[0]
+    readings = read_csv(SAMPLES[name].read_text())[0]
     return readings.set_axis(readings.index + (pd.Timestamp.now("UTC").tz_localize(None) - readings.index[-1]).floor("1D"))
 
 

@@ -1,4 +1,4 @@
-import type { OpenFile, Pack, Result, Series, Source } from "./source";
+import type { Inspection, OpenFile, Pack, Result, Series, Source } from "./source";
 
 /** Python runs in a worker, so the page stays usable while it calculates. */
 let worker: Worker | null = null, number = 0;
@@ -35,6 +35,7 @@ export const browser: Source = {
   packs: () => ask<Pack[]>("packs"),
   openFile: async (text) => ({ ...(await ask<Omit<OpenFile, "id">>("open", {}, text)), id: String(number) }),
   closeFile: async () => undefined, // opening a new file already forgets the old one
+  inspect: () => ask<Inspection>("inspect"),
   backtest: (_, question) => ask<Result>("backtest", question),
   series: (_, sensor, start, end) => ask<Series>("series", { sensor, start, end }),
 };

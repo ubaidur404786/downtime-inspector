@@ -1,4 +1,4 @@
-import type { OpenFile, Pack, Result, Series, Source } from "./source";
+import type { Inspection, OpenFile, Pack, Result, Series, Source } from "./source";
 
 /** The server does not know this person any more. */
 export class LoggedOut extends Error {}
@@ -20,6 +20,7 @@ export const server: Source = {
   packs: () => ask<Pack[]>("/packs"),
   openFile: (text) => ask<OpenFile>("/files", post({ text })),
   closeFile: (id) => ask(`/files/${id}`, { method: "DELETE" }).catch(() => undefined),
+  inspect: (id) => ask<Inspection>(`/files/${id}/inspect`),
   backtest: (id, question) => ask<Result>(`/files/${id}/backtest`, post(question)),
   series: (id, sensor, start, end) => ask<Series>(`/files/${id}/series?${new URLSearchParams({ sensor, ...(start && { start }), ...(end && { end }) })}`),
 };

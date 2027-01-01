@@ -72,3 +72,40 @@ def test_a_file_with_many_columns_is_cut_with_a_note():
     text = "time," + ",".join("abcdefghij") + "\n" + "\n".join(f"2026-01-01 00:{i:02}," + ",".join("1" * 10) for i in range(60))
     readings, _, notes = read_csv(text)
     assert len(readings.columns) == 8 and "first 8 of 10" in " ".join(notes)
+
+
+def test_inspect_finds_planted_problems_and_names_their_shape():
+    """Every shape is planted once in quiet noise. The numbers in the text must be in the facts."""
+    import re
+
+    from downtime.inspect import inspect
+
+    times = pd.date_range("2026-01-01", periods=5000, freq="10min")
+    quiet = np.random.default_rng(1).normal(50, 1, len(times))
+    plans = {"Short spike": lambda v: v.__setitem__(2500, 90), "Short drop": lambda v: v.__setitem__(2500, 10),
+             "Sudden rise": lambda v: v.__setitem__(slice(2500, 2560), 80), "Sudden drop": lambda v: v.__setitem__(slice(2500, 2560), 20),
+             "Slow rise": lambda v: v.__setitem__(slice(2500, 2600), v[2500:2600] + np.linspace(0, 40, 100)),
+             "Stands still": lambda v: v.__setitem__(slice(2500, 2700), 50.2)}
+    for kind, plant in plans.items():
+        values = quiet.copy()
+        plant(values)
+        found = inspect(pd.DataFrame({"pressure": values}, times))["findings"]
+        assert [f["type"] for f in found] == [kind], kind
+        for number in re.findall(r"\d+(?:\.\d+)?", found[0]["explanation"]):
+            assert any(number in str(fact) or abs(float(number) - fact) < 0.006 for fact in found[0]["facts"].values() if not isinstance(fact, str) or number in fact)
+    calm = inspect(pd.DataFrame({"pressure": quiet, "running": [1, 0] * 2500}, times))
+    assert calm["findings"] == [] and calm["normal_percent"] == 100 and "running" in calm["notes"][0]
+
+
+def test_inspect_on_the_example_files_finds_what_their_source_reports():
+    """Not tuned on them. The air leak of the compressor is missed, and the app says so."""
+    from pathlib import Path
+
+    from downtime.opened import OpenFile
+
+    folder = Path(__file__).parents[2] / "samples"
+    known = {"server_cpu": ["2014-03-14T09:06", "2014-03-18T22:41", "2014-03-21T03:01"], "machine_temperature": ["2013-12-16T17:00", "2014-02-08T18:00"]}
+    for name, moments in known.items():
+        found = OpenFile((folder / f"{name}.csv").read_text()).inspect()["findings"]
+        for moment in moments:
+            assert any(f["since"][:16] <= moment <= f["until"][:16] for f in found), (name, moment)

@@ -4,6 +4,7 @@ WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
+COPY samples/ /samples/
 RUN npm test && npm run build
 
 FROM python:3.12-slim AS app
@@ -29,7 +30,7 @@ FROM app AS test
 USER root
 RUN pip install --no-cache-dir pytest httpx2
 COPY pytest.ini ./
-COPY web/public web/public
+COPY samples/ samples/
 ENV DOWNTIME_WEB=
 USER downtime
 CMD ["pytest", "-q", "-p", "no:cacheprovider"]

@@ -50,8 +50,12 @@ def test_open_file_is_drawn_checked_and_forgotten():
     assert client.get(f"/api/files/{file['id']}/series", params={"sensor": "value"}).status_code == 404
 
 
-def test_file_without_dates_is_refused_with_a_reason():
-    answer = client.post("/api/files", json={"text": GOOD})
+def test_file_without_dates_can_be_inspected_but_not_compared_with_stops():
+    file = client.post("/api/files", json={"text": GOOD}).json()
+    assert file["dated"] is False
+    found = client.get(f"/api/files/{file['id']}/inspect").json()["findings"]
+    assert [(f["label"], f["facts"]["peak"]) for f in found] == [("Anomaly", 50)] and "5 readings" in found[0]["explanation"]
+    answer = client.post(f"/api/files/{file['id']}/backtest", json={"stops": []})
     assert answer.status_code == 422 and "dates" in answer.json()["detail"]
 
 
@@ -61,7 +65,7 @@ def test_online_app_gives_the_same_answers():
 
     from downtime.browser import ask
 
-    text = (Path(__file__).parents[2] / "web/public/samples/pump.csv").read_text()
+    text = (Path(__file__).parent / "pump.csv").read_text()
     prices = {"per_hour": 2000, "stop_hours": 6, "planned_hours": 0, "emergency_repair": 5000, "planned_repair": 2000, "check": 200}
     question = {"pack": "general", "options": None, "calm_until": "2026-02-09T00:00", "accept_per_month": 2, "hours_needed": 24, "prices": prices,
                 "stops": [{"start": "2026-03-10T14:00", "end": "2026-03-10T23:00"}, {"start": "2026-04-22T09:00", "end": "2026-04-22T21:00"}]}
@@ -73,4 +77,5 @@ def test_online_app_gives_the_same_answers():
     part = {"sensor": "vibration", "start": "2026-03-01T00:00", "end": "2026-03-12T00:00"}
     assert inside("series", json.dumps(part)) == {"answer": client.get(f"/api/files/{name}/series", params=part).json()}
     assert inside("packs") == {"answer": client.get("/api/packs").json()}
-    assert "dates" in inside("open", "{}", GOOD)["problem"]
+    assert inside("inspect") == {"answer": client.get(f"/api/files/{name}/inspect").json()}
+    assert "60" in inside("open", "{}", "time,a\n2026-01-01,1")["problem"]

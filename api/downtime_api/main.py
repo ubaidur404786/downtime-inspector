@@ -38,7 +38,7 @@ async def running(app):
     store.close()
 
 
-app = FastAPI(title="Downtime Inspector", version="2.1.0", lifespan=running)
+app = FastAPI(title="Downtime Inspector", version="2.2.0", lifespan=running)
 app.include_router(live.router)
 files = Files()
 
@@ -153,6 +153,13 @@ def series(name: str, sensor: str, start: datetime | None = None, end: datetime 
     """One column for a chart, or what the detector looked at in the last check."""
     file = opened(name)
     return answer("general", lambda: file.series(sensor, start, end, points))
+
+
+@app.get("/api/files/{name}/inspect")
+def inspect_open(name: str):
+    """What is unusual in this file? It needs no further question."""
+    file = opened(name)
+    return answer("general", file.inspect)
 
 
 @app.post("/api/files/{name}/backtest")

@@ -3,8 +3,13 @@ import { browser } from "./browser";
 import { server } from "./server";
 
 export interface Pack { name: string; title: string; about: string; needs: Record<string, string> }
-export interface OpenFile { id: string; columns: string[]; rows: number; notes: string[]; from: string; to: string }
+export interface OpenFile { id: string; columns: string[]; /** only on and off */ switches: string[]; rows: number; dated: boolean; notes: string[]; from: string; to: string }
 export interface Series { time: number[]; low: (number | null)[]; high: (number | null)[] }
+export interface Finding {
+  label: "Anomaly" | "Normal"; type: string; explanation: string; sensor: string; sensors: string[]; since: string; until: string; strength: number;
+  facts: { usual: number; peak: number; lasting: string; stretches: number };
+}
+export interface Inspection { findings: Finding[]; sensors: string[]; notes: string[]; normal_percent: number | null; how: string }
 export interface Stop { start: string; end: string }
 export interface Prices { per_hour: number; stop_hours: number; planned_hours: number; emergency_repair: number; planned_repair: number; check: number }
 export interface Question {
@@ -33,12 +38,13 @@ export interface Source {
   packs(): Promise<Pack[]>;
   openFile(text: string): Promise<OpenFile>;
   closeFile(id: string): Promise<unknown>;
+  inspect(id: string): Promise<Inspection>;
   backtest(id: string, question: Question): Promise<Result>;
   series(id: string, sensor: string, start?: string, end?: string): Promise<Series>;
 }
 /** True in the online app: the core runs in this browser and the file never leaves the computer. */
 export const INSIDE = import.meta.env.MODE === "pages";
-export const { packs, openFile, closeFile, backtest, series }: Source = INSIDE ? browser : server;
+export const { packs, openFile, closeFile, backtest, series, inspect }: Source = INSIDE ? browser : server;
 
 export const MODELS = ["xgboost", "tuned", "original"] as const;
 export type Model = (typeof MODELS)[number];

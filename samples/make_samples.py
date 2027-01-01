@@ -1,7 +1,7 @@
-"""Two example files for the app. Run: python web/make_samples.py
+"""How two of our files were made. Run: python samples/make_samples.py
 
-compressor.csv: real readings of a train compressor (MetroPT-3, CC BY 4.0), one per minute, February to April 2020.
-pump.csv: INVENTED readings, to show what a slow failure looks like. The app says so.
+samples/compressor.csv: real readings of a train compressor (MetroPT-3, CC BY 4.0), one per minute, February to April 2020.
+api/tests/pump.csv: INVENTED readings of a slow failure, only for the tests.
 """
 from pathlib import Path
 
@@ -9,7 +9,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).parent / "public/samples"
 
 
 def compressor():
@@ -43,7 +42,6 @@ def pump():
 
 
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
-    for name, table in (("compressor", compressor()), ("pump", pump())):
-        table.to_csv(OUT / f"{name}.csv", date_format="%Y-%m-%d %H:%M")
-        print(name, len(table), "lines", round((OUT / f"{name}.csv").stat().st_size / 1e6, 1), "MB")
+    for file, table in ((ROOT / "samples/compressor.csv", compressor()), (ROOT / "api/tests/pump.csv", pump())):
+        table.to_csv(file, date_format="%Y-%m-%d %H:%M")
+        print(file.name, len(table), "lines")

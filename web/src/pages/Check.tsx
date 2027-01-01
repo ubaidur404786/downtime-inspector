@@ -1,9 +1,10 @@
-import { useRef, useState, type DragEvent } from "react";
-import { EMPTY, type Form, type Work } from "../App";
-import { EXAMPLE_PRICES, SAMPLES, type Sample } from "../lib/samples";
-import { INSIDE, backtest, closeFile, openFile, type OpenFile, type Pack, type Prices } from "../lib/source";
+import { useState } from "react";
+import type { Form, OpenSample, Work } from "../App";
+import { EXAMPLE_PRICES, SAMPLES } from "../lib/samples";
+import { INSIDE, backtest, type OpenFile, type Pack, type Prices } from "../lib/source";
 import { date, parse, write } from "../lib/time";
 import { count } from "../lib/words";
+import { Drop, type Open } from "../parts/Drop";
 import { Strip } from "../parts/Strip";
 import { useSeries } from "../parts/use";
 
@@ -11,44 +12,27 @@ const PRICE_WORDS: [keyof Prices, string][] = [
   ["per_hour", "Loss for each hour the machine stands still"], ["stop_hours", "Hours of a typical emergency stop"], ["planned_hours", "Production hours lost when the repair is planned"],
   ["emergency_repair", "Price of an emergency repair"], ["planned_repair", "Price of a planned repair"], ["check", "Price of one visit to check a warning"]];
 
-interface Props { packs: Pack[]; file: OpenFile | null; form: Form; setFile: (f: OpenFile | null) => void; setForm: (f: Form) => void; onResult: (w: Omit<Work, "round">) => void }
+interface Props { packs: Pack[]; file: OpenFile | null; form: Form; setForm: (f: Form) => void; open: Open; openSample: OpenSample; opening: string; trouble: string; onResult: (w: Omit<Work, "round">) => void }
 
-export function Check({ packs, file, form, setFile, setForm, onResult }: Props) {
-  const [busy, setBusy] = useState(""), [problem, setProblem] = useState(""), [over, setOver] = useState(false);
-  const picker = useRef<HTMLInputElement>(null);
+export function Check({ packs, file, form, setForm, open, openSample, opening, trouble, onResult }: Props) {
+  const [running, setRunning] = useState(""), [failed, setProblem] = useState("");
+  const busy = opening ? `Reading ${opening}` : running, problem = failed || trouble;
   const work = async (what: string, job: () => Promise<void>) => {
-    setBusy(what); setProblem("");
-    try { await job(); } catch (e) { setProblem((e as Error).message); } finally { setBusy(""); }
+    setRunning(what); setProblem("");
+    try { await job(); } catch (e) { setProblem((e as Error).message); } finally { setRunning(""); }
   };
-  const take = (name: string, read: () => Promise<string>, sample?: Sample) => work(`Reading ${name}`, async () => {
-    const opened = await openFile(await read());
-    if (file) closeFile(file.id);
-    const from = parse(opened.from), to = parse(opened.to);
-    setFile(opened);
-    setForm(sample ? { ...EMPTY, name, note: sample.note, pack: sample.pack, column: sample.options?.column ?? "", runs_when: sample.options?.runs_when ?? "high", calm_until: sample.calm_until, stops: sample.stops, accept: sample.accept, hours_needed: sample.hours_needed, use_prices: true }
-      : { ...EMPTY, name, calm_until: write(from + (to - from) * 0.3) });
-  });
-  const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f && !busy) take(f.name, () => f.text()); };
   return (
     <div className="page">
       <section className="intro">
-        <h1>What would we have noticed in your machine's past?</h1>
-        <p className="lead">Give us old readings and the dates of past stops. You see which stops we would have noticed, how early, and with how many false alarms. <a href="#/guide">See how it works, step by step</a></p>
+        <h1>Would a warning have come in time?</h1>
+        <p className="lead">Add the dates of past stops. You see which ones we would have noticed, how early, and with how many false alarms.</p>
       </section>
-      <section className={`drop${over ? " over" : ""}`} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} aria-label="Choose a file">
-        <div>
-          <button className="button" disabled={!!busy} onClick={() => picker.current?.click()}>{file ? "Choose another file" : "Choose a CSV file"}</button>
-          <input ref={picker} type="file" accept=".csv,.txt,.tsv,text/csv" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) take(f.name, () => f.text()); }} />
-          <p className="hint">Or drop it here. One column with date and time, one column for each sensor, names in the first line.{INSIDE && " The file stays in your browser."}</p>
-        </div>
-        <div className="samples"><p>No file at hand? Try an example:</p>
-          {SAMPLES.map((s) => <button key={s.file} className="sample" disabled={!!busy} onClick={() => take(s.title, async () => (await fetch(`./samples/${s.file}.csv`)).text(), s)}><strong>{s.title}</strong><span>{s.about}</span></button>)}
-          <p>Or download example files to try it yourself: <a href="./samples/pump.csv" download>pump.csv</a>, <a href="./samples/compressor.csv" download>compressor.csv</a>. <a href="#/guide/files">What to enter</a></p>
-        </div>
-      </section>
+      {!file && !busy && <><Drop open={open} busy={false} />
+        <p className="run">Or try an example with known stops: {SAMPLES.filter((s) => s.past).map((s) => <button key={s.file} className="button plain sample" onClick={() => openSample(s)}>{s.title}</button>)}</p></>}
       <div role="status" className="status">{busy && <p className="busy">{busy}…</p>}</div>
       {problem && <p className="error" role="alert">{problem}</p>}
-      {file && <Details key={file.id} packs={packs} file={file} form={form} setForm={setForm} busy={!!busy} onRun={() => work("Playing your history with 10 settings", async () => {
+      {file && !file.dated && <p className="error">This file has no column with dates, so it cannot be compared with past stops. <a href="#/">Inspect it without dates</a></p>}
+      {file?.dated && <Details key={file.id} packs={packs} file={file} form={form} setForm={setForm} busy={!!busy} onRun={() => work("Playing your history with 10 settings", async () => {
         const pack = packs.find((p) => p.name === form.pack);
         const result = await backtest(file.id, {
           pack: form.pack, options: pack && "column" in pack.needs && form.column ? { column: form.column, runs_when: form.runs_when } : null, calm_until: form.calm_until,

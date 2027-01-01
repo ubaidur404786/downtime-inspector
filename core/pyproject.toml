@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "downtime-core"
-version = "2.1.0"
+version = "2.2.0"
 description = "Finds unusual stretches in machine readings and explains them with checked numbers"
 requires-python = ">=3.12"
 # Keep this list short: the free online app runs the same code inside the browser.

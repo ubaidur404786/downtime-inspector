@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { MODELS, type Compared, type Result, type Row } from "../src/lib/source";
+import { compareKnown } from "../src/lib/samples";
 import { parse, ticks, write } from "../src/lib/time";
 import { TYPES, level, offerFor, rowFor, tally, timing } from "../src/lib/words";
-import { linePath } from "../src/parts/Strip";
+import { linePath, placeTags } from "../src/parts/Strip";
 
 const stop = (hours_before: number | null) => ({ start: "2026-03-01T00:00", end: "2026-03-01T05:00", warned: null, hours_before });
 
@@ -36,4 +37,16 @@ test("saved answers are complete, and their types have plain words", () => {
   }
   expect(data.accuracy.original).toBeUndefined(); // it was never measured, so no number may appear
   expect(tally({ a: "tuned", b: "tuned", c: "xgboost" })).toEqual({ total: 3, xgboost: 1, tuned: 2, original: 0 });
+});
+
+test("names on the strip never cover each other", () => {
+  const tags = placeTags([{ key: "a", tag: "1 Sudden drop", at: 10 }, { key: "b", tag: "2 Short spike", at: 40 }, { key: "c", tag: "3 Slow rise", at: 41 }, { key: "d", tag: "4 Short drop", at: 395 }], 400);
+  expect(tags.map((t) => t.text)).toEqual(["1", "2", "4 Short drop"]);
+  expect(tags.at(-1)!.at).toBeLessThanOrEqual(400 - "4 Short drop".length * 7.4);
+});
+
+test("an example event counts as found only when the finding lies in it", () => {
+  const known = [{ what: "Leak", from: "2020-04-18T00:00", to: "2020-04-18T23:59" }];
+  expect(compareKnown(known, [{ since: "2020-04-17T09:00:00", until: "2020-04-18T00:18:00" }])[0].found).toBe(false);
+  expect(compareKnown(known, [{ since: "2020-04-18T03:00:00", until: "2020-04-18T03:00:00" }])[0].found).toBe(true);
 });

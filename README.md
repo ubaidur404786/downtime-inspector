@@ -8,54 +8,56 @@ Finds unusual behaviour in machine readings and says what happened, since when, 
 
 The online app runs completely in your browser. Your file is not sent anywhere. The first start loads Python and can take up to a minute.
 
-![The result page: how many stops we would have noticed, how early, and with how many false alarms](web/public/guide/result.webp)
-
-*The pictures show the pump example. Its readings are invented.*
+![The chart of a real server with three unusual places marked and named](web/public/guide/inspect.webp)
 
 | Folder | What is in it |
 |---|---|
 | [core/](core) | Reads files, learns what is normal, finds and explains problems. No web server, no database |
 | [api/](api) | FastAPI around the core, and the monitor: database, login, messages |
-| [web/](web) | React app: check a file, see the result, the warnings and a report to print, and watch machines |
+| [web/](web) | React app: inspect a file, save the answer as PDF, compare with past stops, and watch machines |
+| [samples/](samples) | Four real example files to download and try |
 | [device/](device) | Example of a device that sends its readings |
 
 ## How to use it
 
 The app has the same guide with more details under **Guide**.
 
-**1. Choose a file.** Click an example, or take your own CSV file: names in the first line, one column with date and time, one column with numbers for each sensor. At most 1 million lines, and the first 8 columns with numbers are used.
+**1. Add a file.** Click a real example on the left, or drop your own file.
 
-```
-time,temperature,vibration
-2026-01-05 00:00,54.5,1.85
-2026-01-05 00:10,54.7,1.73
-```
+![The start page with the example files on the left](web/public/guide/start.webp)
 
-**2. Tell us about the past.** Say until when the machine was healthy, when it stopped, and what kind of machine it is. Then click “Check my history”.
+Your file should look like this. One file at a time: `.csv`, `.tsv` or `.txt`, 60 to 1 million lines.
 
-![The readings, the end of the calm time and the dates of the stops](web/public/guide/history.webp)
+![A CSV file as a table: names in the first line, one column with date and time, one column for each sensor](web/public/guide/csv.webp)
 
-**3. Read the result.** The first sentence is the answer. Move the slider to choose how many false alarms you accept. Remember the strictness marked “(used)” for the monitor.
+**2. Click Inspect.** The unusual places are marked and named on the chart. Drag over it to zoom.
 
-**4. Look at the warnings.** Each one says what happened, since when, and what to check first. A possible cause is always a guess.
+**3. Read the answer** in three columns: label, type and explanation. Save it as a PDF, or share it.
 
-![One warning with its chart and the first steps](web/public/guide/warnings.webp)
+![The answer with the columns label, type and explanation](web/public/guide/answer.webp)
 
-**5. Print the report** for your boss, on one page and with its limits.
+**4. Would a warning have come in time?** Open **Past stops** with the same file and add the dates of past stops. You see which ones we would have noticed, how early, and with how many false alarms.
 
-**6. Watch the machine day and night**, in your own copy with Docker. Add the machine, connect a device, and say what you found when a warning comes.
+![How many stops we would have noticed, how early, and with how many false alarms](web/public/guide/result.webp)
+
+**5. Watch the machine day and night**, in your own copy with Docker. Add the machine, connect a device, and say what you found when a warning comes.
 
 ![The monitor with open warnings, here with recorded data](web/public/guide/monitor.webp)
 
-### Example files to download
+### Example files
 
-| File | Healthy until | Stops | Kind of machine |
+All four are real recordings: [machine temperature](samples/machine_temperature.csv), [server CPU](samples/server_cpu.csv), [train compressor](samples/compressor.csv), [taxi passengers](samples/taxi_passengers.csv). [Sources and licenses](samples/README.md).
+
+What Inspect finds on them, compared with what the source reports:
+
+| File | Reported events found | Places we marked | Of these, reported by the source |
 |---|---|---|---|
-| [pump.csv](https://ubaidur404786.github.io/downtime-inspector/samples/pump.csv), invented readings | 9 Feb 2026, 00:00 | 10 Mar 2026, 14:00 to 23:00, and 22 Apr 2026, 09:00 to 21:00 | Any machine |
-| [compressor.csv](https://ubaidur404786.github.io/downtime-inspector/samples/compressor.csv), real readings of a train | 1 Mar 2020, 00:00 | 18 Apr 2020, 00:00 to 23:59 | Compressed air: column `idle`, it works when the value is low |
-| [machine_temperature_system_failure.csv](https://github.com/numenta/NAB/blob/master/data/realKnownCause/machine_temperature_system_failure.csv), real temperature of a large industrial machine, on the page of the Numenta benchmark | 9 Dec 2013, 00:00 | 16 Dec 2013, 17:25 (planned) and 8 Feb 2014, 14:30 (failure). The end is not published, we used one day later | Any machine |
+| Server CPU | 3 of 3 | 3 | 3 |
+| Taxi passengers | 5 of 5 | 8 | 5 |
+| Machine temperature | 2 of 4 | 2 | 2 |
+| Train compressor | 0 of 1 | 9 | 0 |
 
-On the last file we noticed both stops, 8.4 and 14.5 hours before, with 2 false alarms in 72.6 days. These are only two stops, and the setting was chosen on the same data.
+The air leak of the compressor is missed by Inspect. The compressor rule under **Past stops** is made for it. Inspect looks back at the whole file, so these numbers say nothing about how early a warning comes.
 
 ## Run it with Docker
 
@@ -133,20 +135,19 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5181 and click an example, or choose your own CSV file. This is the **Downtime Check**: add the dates of past stops, and it says how many we would have noticed, how early, with how many false alarms, and what that is worth. It also says when the result may be luck, or when a simple limit is just as good. Other programs can use the API directly: http://localhost:8000/docs.
+Open http://localhost:5181. Other programs can use the API directly: http://localhost:8000/docs.
 
 The page “Compare 3 answers” shows saved answers of XGBoost, [our fine-tuned Qwen3-1.7B](https://huggingface.co/ubaidii123/rats-qwen3-1.7b) and the original Qwen3-1.7B on 5 example signals that we made ourselves. They never decide about your file.
 
-The compressor example is a part of the [MetroPT-3 dataset](https://archive.ics.uci.edu/dataset/791/metropt+3+dataset) (CC BY 4.0), reduced to one reading per minute. The pump example is invented (`web/make_samples.py`).
-
 ## The online app
 
-`npm run build:pages` builds it. It loads [Pyodide](https://pyodide.org) (Python for the browser) from a public server and runs the same `core/` files as the API. On both examples, all numbers were equal to those of the API. [The workflow](.github/workflows/pages.yml) tests and publishes it after each push to `main`.
+`npm run build:pages` builds it. It loads [Pyodide](https://pyodide.org) (Python for the browser) from a public server and runs the same `core/` files as the API. A test checks that both give the same answers. [The workflow](.github/workflows/pages.yml) tests and publishes it after each push to `main`.
 
 ## Extend it
 
 - **New pictures for the guide:** `node web/make_guide.mjs ADDRESS NAME PASSWORD`, with the app running and machines in the monitor.
 - **New kind of machine:** add a YAML file in [core/downtime/packs](core/downtime/packs) with causes and steps.
+- **New example file:** put it in [samples](samples) and add it to [web/src/lib/samples.ts](web/src/lib/samples.ts).
 - **New way to find problems:** add a class with `learn` and `find` in [core/downtime/detectors](core/downtime/detectors) and list it in `__init__.py`.
 
 ## Tests

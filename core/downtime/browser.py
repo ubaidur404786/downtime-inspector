@@ -29,4 +29,4 @@ def backtest(question, _):
     return file.backtest(stops=stops, prices=Prices(**prices) if prices else None, **question)
 
 
-ACTIONS = {"packs": lambda *_: pack_list(), "open": open_file, "backtest": backtest, "series": lambda question, _: file.series(**question)}
+ACTIONS = {"packs": lambda *_: pack_list(), "open": open_file, "backtest": backtest, "inspect": lambda *_: file.inspect(), "series": lambda question, _: file.series(**question)}

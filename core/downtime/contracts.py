@@ -69,3 +69,20 @@ class Warning:
 
     def to_dict(self):
         return asdict(self)
+
+
+@dataclass
+class Finding:
+    """One line of the quick look at a file: what is unusual, without any question to the user."""
+    label: str        # "Anomaly" or "Normal"
+    type: str         # one of inspect.TYPES
+    explanation: str  # every number in it is in the facts
+    sensor: str       # the clearest one; the facts are about this one
+    sensors: list[str]
+    since: str
+    until: str
+    strength: float   # 1 = just at the limit
+    facts: dict       # usual, peak, lasting (words), stretches
+
+    def to_dict(self):
+        return asdict(self)
